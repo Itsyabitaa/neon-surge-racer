@@ -8,6 +8,17 @@ power-ups from the track, carry up to three, and fire them forward or backward.
 > This is an original fan-inspired prototype. It does not use Blur assets,
 > branding, cars, or tracks.
 
+## Play
+
+**Status: in progress — deployment setup**
+
+Once GitHub Pages is enabled for this repository, the game will be playable at:
+
+<https://itsyabitaa.github.io/neon-surge-racer/>
+
+Every push to `main` deploys automatically through the
+`Deploy to GitHub Pages` GitHub Actions workflow.
+
 ## Power-ups
 
 - **Bolt** — three fast energy shots
