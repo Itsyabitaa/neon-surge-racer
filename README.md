@@ -10,10 +10,11 @@ power-ups from the track, carry up to three, and fire them forward or backward.
 
 ## Play
 
-**Status: in progress — deploying to Vercel**
+**Status: in progress — live on Vercel**
 
-The production deployment target is Vercel. The live URL will be added here
-once the first deployment is verified.
+Play it here: <https://neon-surge-racer.vercel.app>
+
+Every push to `main` deploys automatically through Vercel's Git integration.
 
 ## Power-ups
 
