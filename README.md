@@ -1,79 +1,74 @@
 # Neon Surge
 
-A Blur-inspired 3D arcade combat racer that runs in Chrome.
+An original 3D arcade combat racer for the browser, built with Next.js and Three.js.
 
-Race seven AI rivals over three laps on a neon city circuit. Pick up known
-power-ups from the track, carry up to three, and fire them forward or backward.
+Race seven AI rivals over three laps. Grab weapons from the track, drift through
+corners for mini-boosts, chain style combos and unleash Overdrive.
 
-> This is an original fan-inspired prototype. It does not use Blur assets,
-> branding, cars, or tracks.
+Live: <https://neon-surge-racer.vercel.app>
 
-## Play
+## What's in v1.0
 
-**Status: in progress — live on Vercel**
+- **Next.js app** — React menu, results and pause screens; Three.js engine in `lib/game`
+- **3 tracks** — Midnight Harbor (rain, raised bridge), Skyline Loop (figure-eight
+  with a flyover crossing), Toxic Canyon (hills and chicanes)
+- **3 cars** — Comet (balanced), Rampart (heavy armor), Wisp (fast, fragile)
+- **3 rival levels** — Rookie, Pro, Elite
+- **Driving model** — corner forces, shorter inside lines, slopes, handbrake drift
+  with three boost tiers, perfect-launch start
+- **8 weapons** with forward and rear fire
+- **Style + combo + Overdrive** — hits, wrecks, drifts, close passes and dodges
+- Detailed menu cards: track maps, length, corners, elevation, your records,
+  car stats and weapon details
+- Bloom, GPU particles, procedural music and engine audio, gamepad and touch controls
 
-Play it here: <https://neon-surge-racer.vercel.app>
+## Weapons
 
-Every push to `main` deploys automatically through Vercel's Git integration.
-
-## What's in v0.2
-
-- Detailed neon city: gradient night sky, moon, mountains, rain, billboards,
-  rooftop trim, antennas, water towers and trackside lighting
-- Track detail: curbs, glowing guard rails, checkered start line, grid slots,
-  chevron signs, holo rings, cones and a lit start gantry
-- Detailed cars: splitters, fenders, mirrors, roof fins, wheel spokes,
-  headlight beams, exhaust flames, brake lights and racer name labels
-- Richer HUD: race clock, standings, race progress, armor value and speed bar
-- Power-up pads with light beams and glowing bases
-
-## Power-ups
-
-- **Bolt** — three fast energy shots
-- **Shunt** — homing missile that spins rivals out
-- **Barge** — radial blast that shoves nearby cars away
-- **Mine** — drop it behind you or throw it forward
-- **Nitro** — speed boost, or reverse-fire it as an air brake
-- **Shield** — temporary protection from attacks and damage
-- **Repair** — restore armor
-- **Shock** — lightning domes ahead of the race leader
+| Weapon | Forward (F) | Backward (G) |
+| --- | --- | --- |
+| Volt Darts | Three rapid darts | One heavy rear dart |
+| Seeker | Homing lock-on shot | Short-range rear homing shot |
+| Pulse Ring | Shockwave around you | Same |
+| Spike Trap | Lobbed ahead | Dropped behind |
+| Surge | Long speed boost | Ram boost that wrecks on contact |
+| Aegis | Shield (2 hits / 7 s) | Same |
+| Patch Kit | Restore 50% armor | Same |
+| Storm Call | Lightning on up to 3 rivals ahead — change lanes to dodge | Same |
 
 ## Controls
 
 | Key | Action |
 | --- | --- |
-| `WASD` / arrow keys | Drive |
-| `F` | Fire selected power-up forward |
-| `G` | Fire selected power-up backward |
-| `Q` | Cycle power-up inventory |
-| `Space` | Handbrake |
-| `R` | Reset car to the racing line |
-| `P` / `Esc` | Pause |
-| `M` | Mute |
+| `WASD` / arrows | Drive |
+| `Space` + steer | Drift (release for boost) |
+| `F` / `G` | Fire forward / backward |
+| `Q` | Cycle weapons |
+| `E` | Overdrive (when meter is full) |
+| `C` / `X` | Camera / look back |
+| `R` | Reset car |
+| `Esc` / `P` | Pause |
+| `M` / `N` | Mute / music |
+
+Gamepad: RT/LT throttle/brake, A drift, X fire, B fire back, Y Overdrive, LB/RB cycle.
 
 ## Run locally
 
-The game uses an ES module and Three.js from a CDN, so serve the folder over
-HTTP instead of opening the file directly:
-
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then open <http://localhost:8000> in Chrome.
+Open <http://localhost:3000>.
 
-## Tech
+## Deploy
 
-- Three.js / WebGL
-- Vanilla JavaScript ES modules
-- HTML + CSS HUD and minimap
-- Web Audio engine and effects sounds
-- No build step
+Vercel detects Next.js automatically. If the project was created with the
+"Other" framework preset, switch it to **Next.js** in Project Settings → Build.
 
-## Roadmap
+## Project layout
 
-- Online multiplayer lobby and race rooms
-- More tracks and car classes
-- Drift scoring and fan challenges
-- Gamepad support
-- Replay / photo mode
+```
+app/            Next.js layout, page and global styles
+components/     Game (engine host + overlays), Menu (cards), Hud
+lib/game/       engine, world/track builder, driving + AI, combat, HUD, audio, particles
+```
