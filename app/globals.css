@@ -815,3 +815,5 @@ body.overdrive .vignette { background: radial-gradient(ellipse at center, transp
   .spec-grid { grid-template-columns: repeat(2, 1fr); }
   body:has(.touch) .hud-bottom-left, body:has(.touch) .hud-bottom-right { bottom: 170px; }
 }
+
+.menu .menu-footer { position: static; margin: 14px 0 0; text-align: center; }

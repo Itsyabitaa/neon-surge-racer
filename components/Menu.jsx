@@ -5,6 +5,7 @@ import { TRACKS, CARS, DIFFICULTIES } from "@/lib/game/tracks";
 import { POWERUPS } from "@/lib/game/powerups";
 import { Track } from "@/lib/game/world";
 import { formatTime } from "@/lib/game/state";
+import { CAR_DESIGNS, silhouette } from "@/lib/game/carDesigns";
 
 const hex = (n) => `#${n.toString(16).padStart(6, "0")}`;
 
@@ -134,25 +135,24 @@ function CarCard({ car, selected, onSelect }) {
 }
 
 function CarSilhouette({ car }) {
-  const s = car.shape;
-  const w = s.length * 30;
-  const h = s.height * 60;
-  const x = (200 - w) / 2;
+  const shape = useMemo(() => silhouette(CAR_DESIGNS[car.id], 200, 80), [car.id]);
   return (
-    <svg viewBox="0 0 200 70" className="car-svg" aria-hidden="true">
-      <rect x={x} y={48 - h} width={w} height={h} rx="6" fill="url(#carPaint)" />
-      <path d={`M${x + w * 0.3} ${48 - h} L${x + w * 0.38} ${48 - h - 14 * s.cabin} L${x + w * 0.66} ${48 - h - 14 * s.cabin} L${x + w * 0.78} ${48 - h} Z`} fill="#8fdcff" opacity="0.8" />
-      <rect x={x - 4} y={48 - h - 8 * s.spoiler} width={18} height={4} fill="#0b1030" />
-      <rect x={x + 3} y={48 - h - 8 * s.spoiler} width={3} height={8 * s.spoiler} fill="#0b1030" />
-      <circle cx={x + w * 0.2} cy="50" r="9" fill="#05070f" stroke="#7cffb2" strokeWidth="2" />
-      <circle cx={x + w * 0.8} cy="50" r="9" fill="#05070f" stroke="#7cffb2" strokeWidth="2" />
-      <rect x={x + w - 6} y={48 - h + 4} width="6" height="4" fill="#d8fbff" />
+    <svg viewBox="0 0 200 80" className="car-svg" aria-hidden="true">
       <defs>
-        <linearGradient id="carPaint" x1="0" x2="1">
-          <stop offset="0" stopColor="#0077cc" />
-          <stop offset="1" stopColor="#00d4ff" />
+        <linearGradient id={`paint-${car.id}`} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#38d6ff" />
+          <stop offset="0.55" stopColor="#0088d6" />
+          <stop offset="1" stopColor="#003a66" />
         </linearGradient>
       </defs>
+      <path d={shape.cabin} fill="#0d1a2a" stroke="#8fdcff" strokeWidth="0.8" />
+      <path d={shape.body} fill={`url(#paint-${car.id})`} stroke="#bff3ff" strokeWidth="0.8" />
+      {shape.wheels.map((w) => (
+        <g key={w.cx}>
+          <circle cx={w.cx} cy={w.cy} r={w.r} fill="#0a0b10" />
+          <circle cx={w.cx} cy={w.cy} r={w.r * 0.66} fill="#2a2f3a" stroke="#7cffb2" strokeWidth="1.2" />
+        </g>
+      ))}
     </svg>
   );
 }
