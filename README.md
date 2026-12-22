@@ -10,14 +10,10 @@ power-ups from the track, carry up to three, and fire them forward or backward.
 
 ## Play
 
-**Status: in progress — deployment setup**
+**Status: in progress — deploying to Vercel**
 
-Once GitHub Pages is enabled for this repository, the game will be playable at:
-
-<https://itsyabitaa.github.io/neon-surge-racer/>
-
-Every push to `main` deploys automatically through the
-`Deploy to GitHub Pages` GitHub Actions workflow.
+The production deployment target is Vercel. The live URL will be added here
+once the first deployment is verified.
 
 ## Power-ups
 
