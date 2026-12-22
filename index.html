@@ -3,11 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07091f" />
     <meta
       name="description"
-      content="Neon Surge — a Blur-inspired 3D arcade racer that runs in Chrome."
+      content="Neon Surge — a Blur-inspired 3D arcade combat racer that runs in Chrome. Eight power-ups, seven rivals, three laps under city lights."
     />
     <title>Neon Surge — Browser Arcade Racer</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307091f'/%3E%3Cpath d='M36 4 14 38h14l-4 22L48 24H33z' fill='%2300e5ff'/%3E%3C/svg%3E"
+    />
     <link rel="stylesheet" href="styles.css" />
     <script type="importmap">
       {
@@ -19,19 +24,37 @@
   </head>
   <body>
     <canvas id="gameCanvas" aria-label="Neon Surge 3D racing game"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="speed-lines" aria-hidden="true"></div>
 
     <div id="hud" class="hidden" aria-live="polite">
       <section class="hud-top-left panel">
-        <div class="position"><span id="position">8</span><small>/ 8</small></div>
+        <div class="position-row">
+          <div class="position"><span id="position">8</span><small>/ 8</small></div>
+          <div class="race-clock">
+            <span>TIME</span>
+            <strong id="raceTime">0:00.0</strong>
+          </div>
+        </div>
         <div class="lap">LAP <strong id="lap">1 / 3</strong></div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="raceProgress"></div>
+        </div>
         <div id="raceMessage" class="race-message"></div>
       </section>
 
+      <section class="hud-standings panel" aria-label="Race standings">
+        <div class="panel-title">STANDINGS</div>
+        <ol id="standings" class="standings"></ol>
+      </section>
+
       <section class="hud-top-right panel">
+        <div class="panel-title minimap-title">MIDNIGHT HARBOR GP</div>
         <canvas id="minimap" width="170" height="170"></canvas>
         <div class="health-row">
           <span>ARMOR</span>
           <div class="health-track"><div id="healthBar"></div></div>
+          <strong id="healthValue">100</strong>
         </div>
       </section>
 
@@ -42,6 +65,7 @@
 
       <section class="hud-bottom-right panel speed-panel">
         <div><strong id="speed">0</strong><span> km/h</span></div>
+        <div class="speed-track" aria-hidden="true"><div id="speedBar"></div></div>
         <small id="gear">READY</small>
       </section>
 
@@ -51,12 +75,25 @@
 
     <main id="menu" class="menu">
       <div class="menu-card">
-        <p class="eyebrow">Chrome · 3D · Arcade combat racing</p>
+        <div class="menu-topline">
+          <p class="eyebrow">Chrome · 3D · Arcade combat racing</p>
+          <span class="version-badge">v0.2 · Visual update</span>
+        </div>
         <h1>NEON<br /><span>SURGE</span></h1>
         <p class="tagline">
           A Blur-inspired browser racer: real speed, eight power-ups, seven
           rivals, and three laps under city lights.
         </p>
+
+        <div class="track-card">
+          <div>
+            <span class="track-label">Next race</span>
+            <strong>Midnight Harbor GP</strong>
+          </div>
+          <div class="track-meta">
+            <span>Night</span><span>Neon city</span><span>3 laps</span>
+          </div>
+        </div>
 
         <div class="feature-grid">
           <div><strong>8</strong><span>power-ups</span></div>
@@ -64,15 +101,27 @@
           <div><strong>3</strong><span>laps</span></div>
         </div>
 
-        <button id="startButton" type="button">Start race</button>
+        <button id="startButton" type="button"><span>Start race</span></button>
+
+        <div class="powerup-legend" aria-label="Power-up list">
+          <span style="--chip:#ff7ac8">⚡ Bolt</span>
+          <span style="--chip:#ff334f">◎ Shunt</span>
+          <span style="--chip:#b26bff">◉ Barge</span>
+          <span style="--chip:#ff9f1c">✹ Mine</span>
+          <span style="--chip:#55ff7a">➤ Nitro</span>
+          <span style="--chip:#d7e3ff">⬡ Shield</span>
+          <span style="--chip:#ffffff">+ Repair</span>
+          <span style="--chip:#38b6ff">ϟ Shock</span>
+        </div>
 
         <div class="controls">
           <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows — drive</p>
           <p><kbd>F</kbd> fire forward · <kbd>G</kbd> fire backward · <kbd>Q</kbd> cycle</p>
           <p><kbd>Space</kbd> handbrake · <kbd>R</kbd> reset car · <kbd>P</kbd> pause · <kbd>M</kbd> mute</p>
         </div>
-        <p class="note">Best played on desktop Chrome with a keyboard.</p>
+        <p class="note">Best played on desktop Chrome with a keyboard. Press Enter to start.</p>
       </div>
+      <div class="menu-footer">Original fan-inspired prototype · Built for the browser</div>
     </main>
 
     <section id="finish" class="menu hidden">
@@ -80,7 +129,8 @@
         <p class="eyebrow">Race complete</p>
         <h2 id="finishTitle">Finished!</h2>
         <p id="finishText" class="tagline"></p>
-        <button id="restartButton" type="button">Race again</button>
+        <button id="restartButton" type="button"><span>Race again</span></button>
+        <p class="note">Press Enter to race again.</p>
       </div>
     </section>
 

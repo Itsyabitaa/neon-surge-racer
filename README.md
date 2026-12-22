@@ -16,6 +16,17 @@ Play it here: <https://neon-surge-racer.vercel.app>
 
 Every push to `main` deploys automatically through Vercel's Git integration.
 
+## What's in v0.2
+
+- Detailed neon city: gradient night sky, moon, mountains, rain, billboards,
+  rooftop trim, antennas, water towers and trackside lighting
+- Track detail: curbs, glowing guard rails, checkered start line, grid slots,
+  chevron signs, holo rings, cones and a lit start gantry
+- Detailed cars: splitters, fenders, mirrors, roof fins, wheel spokes,
+  headlight beams, exhaust flames, brake lights and racer name labels
+- Richer HUD: race clock, standings, race progress, armor value and speed bar
+- Power-up pads with light beams and glowing bases
+
 ## Power-ups
 
 - **Bolt** — three fast energy shots
