@@ -331,9 +331,9 @@ function buildEnvironment() {
     rainGeometry,
     new THREE.PointsMaterial({
       color: 0xa9dcff,
-      size: 0.55,
+      size: 0.85,
       transparent: true,
-      opacity: 0.42,
+      opacity: 0.58,
       depthWrite: false,
     }),
   );
@@ -681,7 +681,7 @@ function buildEnvironment() {
       [
         poleMaterial, poleMaterial, poleMaterial, poleMaterial,
         new THREE.MeshBasicMaterial({ map: makeTextTexture([title, subtitle], accent) }),
-        poleMaterial,
+        new THREE.MeshBasicMaterial({ map: makeTextTexture([title, subtitle], accent) }),
       ],
     );
     board.position.y = 8.4;
